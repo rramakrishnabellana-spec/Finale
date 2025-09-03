@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopping App Dashboard</title>
+  <style>
+    :root {
+      --primary-color: #4CAF50;
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --sidebar-width: 220px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      display: flex;
+      min-height: 100vh;
+      color: var(--text-color);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: #fff;
+      border-right: 1px solid #ddd;
+      padding: 20px;
+      position: fixed;
+      height: 100%;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      color: var(--primary-color);
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--text-color);
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: var(--primary-color);
+      color: #fff;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      font-size: 24px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .card button {
+      padding: 8px 12px;
+      background-color: var(--primary-color);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background-color: #388e3c;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: absolute;
+        left: -100%;
+        transition: left 0.3s;
+        z-index: 999;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+
+      .main {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .toggle-btn {
+        display: inline-block;
+        font-size: 24px;
+        cursor: pointer;
+      }
+    }
+
+    .toggle-btn {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>ShopEase</h2>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Orders</a>
+    <a href="#">Profile</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <span class="toggle-btn" onclick="toggleSidebar()">☰</span>
+      <h1>Dashboard</h1>
+    </div>
+
+    <h2>Featured Products</h2>
+    <div class="products">
+      <div class="card">
+        <img src="https://via.placeholder.com/250x150" alt="Product 1">
+        <h3>Wireless Headphones</h3>
+        <p>$59.99</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/250x150" alt="Product 2">
+        <h3>Smart Watch</h3>
+        <p>$99.99</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/250x150" alt="Product 3">
+        <h3>Bluetooth Speaker</h3>
+        <p>$29.99</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/250x150" alt="Product 4">
+        <h3>Gaming Mouse</h3>
+        <p>$39.99</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
